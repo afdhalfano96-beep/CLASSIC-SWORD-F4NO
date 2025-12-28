@@ -1,0 +1,26 @@
+local Tool = script.Parent
+local Handle = Tool:WaitForChild("Handle")
+
+local DAMAGE = 9999
+local COOLDOWN = 0.5
+local canHit = true
+
+Tool.RequiresHandle = true
+Tool.CanBeDropped = false
+
+local function onTouch(hit)
+	if not canHit then return end
+
+	local character = hit.Parent
+	if not character then return end
+
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid and humanoid.Health > 0 then
+		canHit = false
+		humanoid:TakeDamage(DAMAGE)
+		task.wait(COOLDOWN)
+		canHit = true
+	end
+end
+
+Handle.Touched:Connect(onTouch)
